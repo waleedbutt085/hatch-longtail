@@ -1,6 +1,6 @@
 # Superteam Earn submission
 
-Paste this into the Long Tail: Seeker Mobile Apps with CoinGecko Data form. Replace the three `FILL IN` lines after you publish the repo, upload the video, and confirm your X handle. Do not also submit Hatch to Consumer Apps.
+Paste this into the Long Tail: Seeker Mobile Apps with CoinGecko Data form. The repo and APK links are set. Replace the two `FILL IN` lines after you upload the video and confirm your X handle. Do not also submit Hatch to Consumer Apps.
 
 ---
 
@@ -36,11 +36,13 @@ Camera QR, clipboard contract, Android notification, one-thumb brief. A desktop 
 
 **Repo**
 
-FILL IN — public GitHub URL
+https://github.com/waleedbutt085/hatch-longtail
 
 **APK**
 
-Linked from the README: `artifacts/hatch.apk` (release build, signed with the debug keystore so it installs and launches with no Metro server). `artifacts/hatch-debug.apk` is the Expo dev-client build.
+https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.0.0/hatch.apk
+
+Release build, signed with the debug keystore, so it installs and launches with no Metro server. `artifacts/hatch-debug.apk` in the repo is the Expo dev-client build.
 
 **Demo video**
 

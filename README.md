@@ -2,6 +2,10 @@
 
 A native Android app for Solana Seeker. Hatch is the pocket brief you open before you touch a long-tail token: what CoinGecko knows, in plain language, then a wallet signature that the decision was yours.
 
+Repository: [github.com/waleedbutt085/hatch-longtail](https://github.com/waleedbutt085/hatch-longtail)
+
+Install the APK: [hatch.apk v1.0.0](https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.0.0/hatch.apk)
+
 Built for the [Long Tail: Seeker Mobile Apps with CoinGecko Data](https://superteam.fun/earn/listing/long-tail-seeker-mobile-apps-with-coingecko-data) track. Scaffolded from the official Solana Mobile template:
 
 ```bash
@@ -22,7 +26,7 @@ Hatch is for that person. An airdrop hunter, a Seeker user, anyone who has copie
 | --- | --- |
 | A real problem for a specific user | The pre-trade minute on a phone, for people who hunt new Solana tokens. |
 | CoinGecko data doing the work | The Hatch score is computed only from CoinGecko fields. The formula is on the brief. |
-| It works when someone installs the APK | Debug APK in `artifacts/hatch-debug.apk`. Connect and sign go through Mobile Wallet Adapter. Fake Wallet is enough. |
+| It works when someone installs the APK | [hatch.apk v1.0.0](https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.0.0/hatch.apk). Connect and sign go through Mobile Wallet Adapter. Fake Wallet is enough. |
 | Solana is the backbone | Connect, devnet airdrop, sign a watch receipt, anchor a Memo on the selected cluster. `.skr` and the Seeker Genesis Token badge come from the template when the wallet holds them. |
 | It only makes sense on a phone | Camera QR, clipboard contract, local notification, one-thumb brief. |
 | Not a reskinned template | Radar, score, scan, watches and the receipt are new. The template’s wallet stack is kept because that is the part judges must be able to run. |
@@ -156,15 +160,19 @@ bash scripts/build-debug-apk.sh
 artifacts/hatch.apk
 ```
 
-`artifacts/hatch-debug.apk` is the debug variant. It is an Expo dev client: it opens a launcher and waits for `npx expo start`. Use it while coding. Judges should install `hatch.apk`.
+`artifacts/hatch-debug.apk` is the debug variant. It is an Expo dev client: it opens a launcher and waits for `npx expo start`. Use it while coding. Judges should install [hatch.apk v1.0.0](https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.0.0/hatch.apk).
 
 Install:
 
 ```bash
-adb install -r artifacts/hatch.apk
+adb install -r hatch.apk
 npx solana-mobile@latest device install fakewallet
 adb shell monkey -p fun.hatch.app -c android.intent.category.LAUNCHER 1
 ```
+
+Download: https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.0.0/hatch.apk
+
+The same file is in the repo at `artifacts/hatch.apk`.
 
 The release APK allows cleartext HTTP so an emulator can reach a proxy on the host at `http://10.0.2.2:8787`. A public deploy should still be https.
 
