@@ -9,7 +9,7 @@ const FIAT_KEY = 'fiat'
 const WATCHES_KEY = 'watches'
 const RECEIPTS_KEY = 'receipts'
 
-export const DEFAULT_PROXY_URL = process.env.EXPO_PUBLIC_API_BASE_URL || 'http://10.0.2.2:8787'
+export const DEFAULT_PROXY_URL = process.env.EXPO_PUBLIC_API_BASE_URL || 'https://hatch-brief.vercel.app'
 
 export type Fiat = 'usd' | 'pkr'
 export type WatchDirection = 'above' | 'below'

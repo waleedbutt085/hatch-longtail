@@ -4,7 +4,7 @@ A native Android app for Solana Seeker. Hatch is the pocket brief you open befor
 
 Repository: [github.com/waleedbutt085/hatch-longtail](https://github.com/waleedbutt085/hatch-longtail)
 
-Install the APK: [hatch.apk v1.0.0](https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.0.0/hatch.apk)
+Install the APK: [hatch.apk v1.1.0](https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.1.0/hatch.apk)
 
 Built for the [Long Tail: Seeker Mobile Apps with CoinGecko Data](https://superteam.fun/earn/listing/long-tail-seeker-mobile-apps-with-coingecko-data) track. Scaffolded from the official Solana Mobile template:
 
@@ -26,7 +26,7 @@ Hatch is for that person. An airdrop hunter, a Seeker user, anyone who has copie
 | --- | --- |
 | A real problem for a specific user | The pre-trade minute on a phone, for people who hunt new Solana tokens. |
 | CoinGecko data doing the work | The Hatch score is computed only from CoinGecko fields. The formula is on the brief. |
-| It works when someone installs the APK | [hatch.apk v1.0.0](https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.0.0/hatch.apk). Connect and sign go through Mobile Wallet Adapter. Fake Wallet is enough. |
+| It works when someone installs the APK | [hatch.apk v1.1.0](https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.1.0/hatch.apk). Connect and sign go through Mobile Wallet Adapter. Fake Wallet is enough. |
 | Solana is the backbone | Connect, devnet airdrop, sign a watch receipt, anchor a Memo on the selected cluster. `.skr` and the Seeker Genesis Token badge come from the template when the wallet holds them. |
 | It only makes sense on a phone | Camera QR, clipboard contract, local notification, one-thumb brief. |
 | Not a reskinned template | Radar, score, scan, watches and the receipt are new. The template’s wallet stack is kept because that is the part judges must be able to run. |
@@ -101,8 +101,8 @@ Android app (Expo, fun.hatch.app)
         │
         │  HTTP, no API key
         ▼
-Hatch proxy (server/index.js)
-  key from the environment, 45s cache
+Hatch proxy (https://hatch-brief.vercel.app)
+  key from the server environment, not the app
         │
         ▼
 CoinGecko REST
@@ -126,7 +126,7 @@ cp .env.example .env
 npm run proxy
 ```
 
-The proxy listens on `0.0.0.0:8787`. From an emulator the app’s default URL is `http://10.0.2.2:8787`. On a physical phone, set Settings → Proxy URL to your computer’s LAN address, or deploy `server/index.js` anywhere Node runs and paste the https URL. Cleartext HTTP is allowed so the local proxy works. A public deploy should be https.
+The release app calls `https://hatch-brief.vercel.app`. `npm run proxy` still listens on `0.0.0.0:8787` for a local key. An emulator reaches that at `http://10.0.2.2:8787` if you set `EXPO_PUBLIC_API_BASE_URL`. Cleartext HTTP stays allowed for that local case.
 
 Install the Fake Wallet on the same device:
 
@@ -160,7 +160,7 @@ bash scripts/build-debug-apk.sh
 artifacts/hatch.apk
 ```
 
-`artifacts/hatch-debug.apk` is the debug variant. It is an Expo dev client: it opens a launcher and waits for `npx expo start`. Use it while coding. Judges should install [hatch.apk v1.0.0](https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.0.0/hatch.apk).
+`artifacts/hatch-debug.apk` is the debug variant. It is an Expo dev client: it opens a launcher and waits for `npx expo start`. Use it while coding. Judges should install [hatch.apk v1.1.0](https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.1.0/hatch.apk). v1.0.0 stays on the releases page.
 
 Install:
 
@@ -170,13 +170,11 @@ npx solana-mobile@latest device install fakewallet
 adb shell monkey -p fun.hatch.app -c android.intent.category.LAUNCHER 1
 ```
 
-Download: https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.0.0/hatch.apk
+Download: https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.1.0/hatch.apk
 
 The same file is in the repo at `artifacts/hatch.apk`.
 
-The release APK allows cleartext HTTP so an emulator can reach a proxy on the host at `http://10.0.2.2:8787`. A public deploy should still be https.
-
-GitHub Actions (`.github/workflows/hatch.yml`) runs the unit tests and the same script, and uploads the APK. The copies in `artifacts/` are the ones built for this submission.
+The release APK calls `https://hatch-brief.vercel.app` unless `EXPO_PUBLIC_API_BASE_URL` is set at build time. Cleartext HTTP remains allowed so a local proxy at `http://10.0.2.2:8787` still works when that override is set.
 
 Unit tests, no key required:
 

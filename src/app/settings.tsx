@@ -49,13 +49,13 @@ export default function SettingsScreen() {
           autoCapitalize="none"
           autoCorrect={false}
           onChangeText={setUrl}
-          placeholder="http://10.0.2.2:8787"
+          placeholder="https://hatch-brief.vercel.app"
           placeholderTextColor={colors.faint}
           style={styles.input}
           value={url}
         />
         <Text style={styles.hint}>
-          On an emulator, 10.0.2.2 is your computer. On a phone, use the computer’s LAN address or an https deploy.
+          The release app uses https://hatch-brief.vercel.app. A local proxy is still http://10.0.2.2:8787 from an emulator.
         </Text>
         <Pressable
           onPress={() => {

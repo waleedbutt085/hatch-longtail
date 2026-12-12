@@ -6,16 +6,26 @@ const direct = createCoinGecko({ tier: 'keyless' })
 
 export class HatchError extends Error {}
 
+const PROXY_TIMEOUT_MS = 15_000
+
 async function fromProxy(path: string) {
   const base = getProxyUrl().replace(/\/$/, '')
   if (!base) throw new HatchError('No proxy URL')
   if (proxyIsCoolingDown()) throw new HatchError('Proxy cooling down')
-  let response: Response
-  try {
-    response = await fetch(`${base}${path}`, { signal: AbortSignal.timeout(6000) })
-  } catch (error) {
+  let response: Response | undefined
+  let lastError: unknown
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      response = await fetch(`${base}${path}`, { signal: AbortSignal.timeout(PROXY_TIMEOUT_MS) })
+      lastError = undefined
+      break
+    } catch (error) {
+      lastError = error
+    }
+  }
+  if (!response) {
     markProxyDown()
-    throw new HatchError(error instanceof Error ? error.message : 'Proxy unreachable')
+    throw new HatchError(lastError instanceof Error ? lastError.message : 'Proxy unreachable')
   }
   const body = await response.json().catch(() => ({}))
   if (!response.ok) {
@@ -59,9 +69,9 @@ export async function probeProxy() {
   const base = getProxyUrl().replace(/\/$/, '')
   if (!base) throw new HatchError('Add the Hatch proxy URL first.')
   markProxyUp()
-  const health = await fetch(`${base}/health`, { signal: AbortSignal.timeout(6000) })
+  const health = await fetch(`${base}/health`, { signal: AbortSignal.timeout(PROXY_TIMEOUT_MS) })
   if (!health.ok) throw new HatchError(`Health check returned ${health.status}`)
-  const metaResponse = await fetch(`${base}/v1/meta`, { signal: AbortSignal.timeout(8000) })
+  const metaResponse = await fetch(`${base}/v1/meta`, { signal: AbortSignal.timeout(PROXY_TIMEOUT_MS) })
   const meta = await metaResponse.json().catch(() => ({}))
   if (!metaResponse.ok) throw new HatchError(meta?.error || 'The proxy could not read its CoinGecko tier.')
   markProxyUp()

@@ -1,6 +1,6 @@
 # Superteam Earn submission
 
-Paste this into the Long Tail: Seeker Mobile Apps with CoinGecko Data form. The repo and APK links are set. Replace the two `FILL IN` lines after you upload the video and confirm your X handle. Do not also submit Hatch to Consumer Apps.
+Paste this into the Long Tail: Seeker Mobile Apps with CoinGecko Data form. Do not also submit Hatch to Consumer Apps.
 
 ---
 
@@ -24,7 +24,7 @@ Solana’s long tail shows up on a phone: a contract in Telegram, a QR at a meet
 
 CoinGecko is the product, not a price widget. The Hatch score is computed only from CoinGecko fields (volume, market cap, FDV, 1h/24h change, and with a key: pool liquidity, pool age, GT score, mint authority, freeze authority, holder concentration, deployer balance, honeypot). The factors are shown on the brief. Endpoints: `/coins/markets` for pump.fun, Solana memes and the Solana ecosystem, `/coins/{id}` and `/coins/solana/contract/{mint}`, `/coins/{id}/market_chart`, `/simple/price` for SOL, USD and PKR, `/search`, and with a Demo or Analyst key `/onchain/networks/solana/trending_pools`, `/new_pools`, and token plus token info. The free tier degrades on purpose: Pools and Fresh lock, and the brief says the security fields are missing. Every screen links “Data provided by CoinGecko” to https://www.coingecko.com/en/api.
 
-The key lives only in the Hatch proxy (`server/`). It is not in the APK and not in git. `.env.example` is in the repo.
+The key lives only on the public Hatch proxy at https://hatch-brief.vercel.app (`server/`). It is not in the APK and not in git. `.env.example` is in the repo.
 
 **How Solana is used**
 
@@ -40,17 +40,13 @@ https://github.com/waleedbutt085/hatch-longtail
 
 **APK**
 
-https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.0.0/hatch.apk
+https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.1.0/hatch.apk
 
-Release build, signed with the debug keystore, so it installs and launches with no Metro server. `artifacts/hatch-debug.apk` in the repo is the Expo dev-client build.
-
-**Demo video**
-
-FILL IN — public YouTube, Loom, or X link, under 3 minutes, showing connect and sign on an emulator with the Fake Wallet, a phone, or a Seeker.
+Release build, signed with the debug keystore, so it installs and launches with no Metro server. It uses the public proxy above. v1.0.0 remains published. `artifacts/hatch-debug.apk` in the repo is the Expo dev-client build.
 
 **Builder**
 
-Waleed. X: FILL IN. Pakistan.
+Waleed. Pakistan.
 
 **Built during the hackathon**
 
