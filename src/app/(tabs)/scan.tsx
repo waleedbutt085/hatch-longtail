@@ -11,8 +11,11 @@ import { extractMint } from '../../../shared/score.js'
 import { colors } from '@/features/hatch/theme'
 import { Attribution } from '@/features/hatch/ui'
 
+const EXAMPLE_MINT = 'So11111111111111111111111111111111111111112'
+
 export default function ScanScreen() {
   const [permission, requestPermission] = useCameraPermissions()
+  const [cameraOn, setCameraOn] = useState(false)
   const [draft, setDraft] = useState('')
   const [hint, setHint] = useState<string | null>(null)
   const [clip, setClip] = useState<string | null>(null)
@@ -21,10 +24,9 @@ export default function ScanScreen() {
   useFocusEffect(
     useCallback(() => {
       locked.current = false
-      void Clipboard.getStringAsync().then((text) => {
-        const mint = extractMint(text)
-        setClip(mint)
-      })
+      void Clipboard.getStringAsync()
+        .then((text) => setClip(extractMint(text)))
+        .catch(() => setClip(null))
     }, []),
   )
 
@@ -42,10 +44,27 @@ export default function ScanScreen() {
     openMint(mint)
   }
 
+  async function openCamera() {
+    if (!permission?.granted) {
+      const next = await requestPermission()
+      if (!next.granted) {
+        setHint('Camera stays off until you allow it. Paste a contract instead.')
+        return
+      }
+    }
+    setHint(null)
+    setCameraOn(true)
+  }
+
+  const showCamera = cameraOn && permission?.granted
+
   return (
-    <View style={styles.root}>
-      <View style={styles.cameraWrap}>
-        {permission?.granted ? (
+    <SafeAreaView edges={['top']} style={styles.root}>
+      <Text style={styles.mark}>Scan</Text>
+      <Text style={styles.kicker}>A contract from a sticker, a chat, or another phone. Paste it, or open the camera.</Text>
+
+      {showCamera ? (
+        <View style={styles.cameraLive}>
           <CameraView
             barcodeScannerSettings={{ barcodeTypes: ['qr'] }}
             facing="back"
@@ -59,66 +78,116 @@ export default function ScanScreen() {
             }}
             style={StyleSheet.absoluteFill}
           />
-        ) : (
-          <View style={styles.permission}>
-            <Ionicons color={colors.saffron} name="camera-outline" size={36} />
-            <Text style={styles.permissionTitle}>Camera reads the QR</Text>
-            <Text style={styles.permissionBody}>
-              Point it at a token QR from a sticker, a meetup, or another phone.
-            </Text>
-            <Pressable onPress={() => void requestPermission()} style={styles.primary}>
-              <Text style={styles.primaryText}>Allow camera</Text>
-            </Pressable>
+          <View pointerEvents="none" style={styles.corners}>
+            <View style={[styles.corner, styles.cornerTl]} />
+            <View style={[styles.corner, styles.cornerTr]} />
+            <View style={[styles.corner, styles.cornerBl]} />
+            <View style={[styles.corner, styles.cornerBr]} />
           </View>
-        )}
-        <SafeAreaView edges={['top']} pointerEvents="none" style={styles.overlay}>
-          <Text style={styles.overlayTitle}>Scan before you buy</Text>
-          <View style={styles.frame} />
-        </SafeAreaView>
-      </View>
-      <View style={styles.sheet}>
-        {clip ? (
-          <Pressable onPress={() => openMint(clip)} style={styles.clip}>
-            <Ionicons color={colors.saffronInk} name="clipboard-outline" size={16} />
-            <Text style={styles.clipText}>Clipboard has a contract · inspect it</Text>
+          <Pressable onPress={() => setCameraOn(false)} style={styles.closeCamera}>
+            <Text style={styles.closeCameraText}>Close camera</Text>
           </Pressable>
-        ) : null}
-        <TextInput
-          autoCapitalize="none"
-          autoCorrect={false}
-          onChangeText={setDraft}
-          placeholder="Paste a contract address"
-          placeholderTextColor={colors.faint}
-          style={styles.input}
-          value={draft}
-        />
-        {hint ? <Text style={styles.hint}>{hint}</Text> : null}
-        <Pressable onPress={submitDraft} style={styles.primary}>
-          <Text style={styles.primaryText}>Inspect</Text>
+        </View>
+      ) : (
+        <View style={styles.finder}>
+          <View style={styles.finderMark}>
+            <Ionicons color={colors.saffron} name="scan-outline" size={42} />
+            <View style={[styles.corner, styles.cornerTl]} />
+            <View style={[styles.corner, styles.cornerTr]} />
+            <View style={[styles.corner, styles.cornerBl]} />
+            <View style={[styles.corner, styles.cornerBr]} />
+          </View>
+          <Text style={styles.finderTitle}>No live preview until you ask</Text>
+          <Text style={styles.finderBody}>
+            The camera stays off so this screen is never an empty black box. Paste a mint, try the example, or open the
+            camera for a QR.
+          </Text>
+          <Pressable onPress={() => void openCamera()} style={styles.secondary}>
+            <Ionicons color={colors.saffron} name="camera-outline" size={18} />
+            <Text style={styles.secondaryText}>
+              {permission?.granted ? 'Open camera' : 'Allow camera, then scan'}
+            </Text>
+          </Pressable>
+        </View>
+      )}
+
+      {clip ? (
+        <Pressable onPress={() => openMint(clip)} style={styles.clip}>
+          <Ionicons color={colors.saffronInk} name="clipboard-outline" size={16} />
+          <Text style={styles.clipText}>Clipboard has a contract · inspect it</Text>
         </Pressable>
-        <Attribution compact />
-      </View>
-    </View>
+      ) : null}
+
+      <TextInput
+        autoCapitalize="none"
+        autoCorrect={false}
+        onChangeText={setDraft}
+        onSubmitEditing={submitDraft}
+        placeholder="Paste a contract address"
+        placeholderTextColor={colors.faint}
+        style={styles.input}
+        value={draft}
+      />
+      {hint ? <Text style={styles.hint}>{hint}</Text> : null}
+      <Pressable onPress={submitDraft} style={styles.primary}>
+        <Text style={styles.primaryText}>Inspect</Text>
+      </Pressable>
+      <Pressable onPress={() => openMint(EXAMPLE_MINT)} style={styles.example}>
+        <Text style={styles.exampleLabel}>Example</Text>
+        <Text style={styles.exampleName}>Wrapped SOL</Text>
+        <Text style={styles.exampleMint}>So111…1112</Text>
+      </Pressable>
+      <Attribution compact />
+    </SafeAreaView>
   )
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.bg },
-  cameraWrap: { flex: 1.15, backgroundColor: '#000', overflow: 'hidden' },
-  overlay: { ...StyleSheet.absoluteFill, alignItems: 'center', paddingTop: 12 },
-  overlayTitle: { color: '#fff', fontWeight: '700', fontSize: 16, textShadowColor: '#000', textShadowRadius: 8 },
-  frame: { marginTop: 28, width: 220, height: 220, borderRadius: 24, borderWidth: 3, borderColor: colors.saffron },
-  permission: {
-    flex: 1,
+  root: { flex: 1, backgroundColor: colors.bg, paddingHorizontal: 16, paddingBottom: 12, gap: 10 },
+  mark: { color: colors.text, fontSize: 34, fontWeight: '700' },
+  kicker: { color: colors.muted, lineHeight: 20 },
+  finder: {
+    backgroundColor: colors.raised,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: colors.line,
+    padding: 18,
+    gap: 10,
+    alignItems: 'center',
+  },
+  finderMark: {
+    width: 148,
+    height: 148,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 24,
-    gap: 10,
-    backgroundColor: colors.bg,
+    marginBottom: 4,
   },
-  permissionTitle: { color: colors.text, fontSize: 22, fontWeight: '700' },
-  permissionBody: { color: colors.muted, textAlign: 'center', lineHeight: 20 },
-  sheet: { padding: 16, gap: 10, backgroundColor: colors.bg },
+  corner: { position: 'absolute', width: 28, height: 28, borderColor: colors.saffron },
+  cornerTl: { top: 0, left: 0, borderTopWidth: 3, borderLeftWidth: 3, borderTopLeftRadius: 10 },
+  cornerTr: { top: 0, right: 0, borderTopWidth: 3, borderRightWidth: 3, borderTopRightRadius: 10 },
+  cornerBl: { bottom: 0, left: 0, borderBottomWidth: 3, borderLeftWidth: 3, borderBottomLeftRadius: 10 },
+  cornerBr: { bottom: 0, right: 0, borderBottomWidth: 3, borderRightWidth: 3, borderBottomRightRadius: 10 },
+  finderTitle: { color: colors.text, fontSize: 18, fontWeight: '800', textAlign: 'center' },
+  finderBody: { color: colors.muted, textAlign: 'center', lineHeight: 20 },
+  cameraLive: {
+    height: 280,
+    borderRadius: 22,
+    overflow: 'hidden',
+    backgroundColor: colors.inset,
+    borderWidth: 1,
+    borderColor: colors.line,
+  },
+  corners: { ...StyleSheet.absoluteFill, margin: 28 },
+  closeCamera: {
+    position: 'absolute',
+    bottom: 12,
+    alignSelf: 'center',
+    backgroundColor: colors.saffron,
+    borderRadius: 999,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+  },
+  closeCameraText: { color: colors.saffronInk, fontWeight: '800' },
   clip: {
     flexDirection: 'row',
     gap: 8,
@@ -141,4 +210,29 @@ const styles = StyleSheet.create({
   hint: { color: colors.coral, fontSize: 13 },
   primary: { backgroundColor: colors.saffron, borderRadius: 14, paddingVertical: 14, alignItems: 'center' },
   primaryText: { color: colors.saffronInk, fontWeight: '800', fontSize: 16 },
+  secondary: {
+    flexDirection: 'row',
+    gap: 8,
+    alignItems: 'center',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: colors.line,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    backgroundColor: colors.inset,
+  },
+  secondaryText: { color: colors.text, fontWeight: '700' },
+  example: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: colors.raised,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: colors.line,
+    padding: 12,
+  },
+  exampleLabel: { color: colors.saffron, fontWeight: '800', fontSize: 12, letterSpacing: 0.6 },
+  exampleName: { color: colors.text, fontWeight: '700', flex: 1 },
+  exampleMint: { color: colors.muted, fontVariant: ['tabular-nums'] },
 })

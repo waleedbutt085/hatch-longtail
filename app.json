@@ -12,7 +12,7 @@
       "permissions": ["android.permission.CAMERA", "android.permission.POST_NOTIFICATIONS"],
       "predictiveBackGestureEnabled": false,
       "usesCleartextTraffic": true,
-      "versionCode": 1
+      "versionCode": 3
     },
     "experiments": {
       "reactCompiler": true,
@@ -63,7 +63,7 @@
     "scheme": "hatch",
     "slug": "hatch",
     "userInterfaceStyle": "dark",
-    "version": "1.0.0",
+    "version": "1.2.0",
     "web": {
       "favicon": "./assets/images/favicon.png",
       "output": "static"

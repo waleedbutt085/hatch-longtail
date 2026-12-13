@@ -4,9 +4,10 @@ import { useQuery } from '@tanstack/react-query'
 
 import { mainnetRpc } from '@/features/wallet/data-access/mainnet-rpc'
 
-export function useHasSeekerGenesisToken(address: Address) {
+export function useHasSeekerGenesisToken(address: Address | null) {
   return useQuery({
-    queryFn: () => hasSeekerGenesisToken(mainnetRpc, address),
+    enabled: Boolean(address),
+    queryFn: () => hasSeekerGenesisToken(mainnetRpc, address as Address),
     queryKey: ['has-seeker-genesis-token', address],
     staleTime: 60 * 60 * 1000,
   })

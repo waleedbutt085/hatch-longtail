@@ -9,7 +9,15 @@ function clip(value, max) {
 
 async function handle(request, run) {
   if (request.method === 'OPTIONS') {
-    return new Response(null, { status: 204, headers: { allow: 'GET, OPTIONS' } })
+    return new Response(null, {
+      status: 204,
+      headers: {
+        allow: 'GET, HEAD, OPTIONS',
+        'access-control-allow-origin': '*',
+        'access-control-allow-methods': 'GET, HEAD, OPTIONS',
+        'access-control-allow-headers': 'content-type',
+      },
+    })
   }
   if (request.method !== 'GET') {
     return publicBody(405, { error: 'Method not allowed' }, { allow: 'GET, OPTIONS' })

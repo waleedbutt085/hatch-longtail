@@ -3,3 +3,10 @@
 
 @import 'heroui-native/styles';
 @source '../node_modules/heroui-native/lib';
+
+html,
+body,
+#root {
+  background: #10140f;
+  min-height: 100%;
+}

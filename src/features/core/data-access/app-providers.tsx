@@ -12,7 +12,15 @@ import { createClusterProps } from '@/features/cluster/data-access/create-cluste
 import { ShellUiThemeStatusBar } from '@/features/shell/ui/shell-ui-theme-status-bar'
 
 const identity: AppIdentity = { name: 'Hatch', uri: 'hatch://brief' }
-const queryClient = new QueryClient()
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      // A headless browser can report itself offline and leave every read pending.
+      networkMode: 'always',
+      retry: 1,
+    },
+  },
+})
 const clusterConfig = createClusterProps()
 
 Uniwind.setTheme('dark')

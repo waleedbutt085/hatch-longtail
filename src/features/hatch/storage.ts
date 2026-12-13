@@ -1,7 +1,8 @@
-import { createMMKV } from 'react-native-mmkv'
 import { useSyncExternalStore } from 'react'
 
-const db = createMMKV({ id: 'hatch-prefs' })
+import { openKv } from '@/features/hatch/kv'
+
+const db = openKv('hatch-prefs')
 const listeners = new Set<() => void>()
 
 const PROXY_KEY = 'proxyUrl'

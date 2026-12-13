@@ -44,6 +44,9 @@ function publicBody(status, body, headers) {
   return new Response(JSON.stringify(payload), {
     status,
     headers: {
+      'access-control-allow-origin': '*',
+      'access-control-allow-methods': 'GET, HEAD, OPTIONS',
+      'access-control-allow-headers': 'content-type',
       'content-type': 'application/json; charset=utf-8',
       'cache-control': status === 200 ? 'public, max-age=20' : 'no-store',
       'x-content-type-options': 'nosniff',

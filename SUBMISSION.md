@@ -40,9 +40,9 @@ https://github.com/waleedbutt085/hatch-longtail
 
 **APK**
 
-https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.1.0/hatch.apk
+https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.2.0/hatch.apk
 
-Release build, signed with the debug keystore, so it installs and launches with no Metro server. It uses the public proxy above. v1.0.0 remains published. `artifacts/hatch-debug.apk` in the repo is the Expo dev-client build.
+Release build, signed with the debug keystore, so it installs and launches with no Metro server. It uses the public proxy above. v1.1.0 and v1.0.0 remain published. `artifacts/hatch-debug.apk` in the repo is the Expo dev-client build.
 
 **Builder**
 

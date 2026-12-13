@@ -4,7 +4,7 @@ A native Android app for Solana Seeker. Hatch is the pocket brief you open befor
 
 Repository: [github.com/waleedbutt085/hatch-longtail](https://github.com/waleedbutt085/hatch-longtail)
 
-Install the APK: [hatch.apk v1.1.0](https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.1.0/hatch.apk)
+Install the APK: [hatch.apk v1.2.0](https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.2.0/hatch.apk)
 
 Built for the [Long Tail: Seeker Mobile Apps with CoinGecko Data](https://superteam.fun/earn/listing/long-tail-seeker-mobile-apps-with-coingecko-data) track. Scaffolded from the official Solana Mobile template:
 
@@ -26,7 +26,7 @@ Hatch is for that person. An airdrop hunter, a Seeker user, anyone who has copie
 | --- | --- |
 | A real problem for a specific user | The pre-trade minute on a phone, for people who hunt new Solana tokens. |
 | CoinGecko data doing the work | The Hatch score is computed only from CoinGecko fields. The formula is on the brief. |
-| It works when someone installs the APK | [hatch.apk v1.1.0](https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.1.0/hatch.apk). Connect and sign go through Mobile Wallet Adapter. Fake Wallet is enough. |
+| It works when someone installs the APK | [hatch.apk v1.2.0](https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.2.0/hatch.apk). Connect and sign go through Mobile Wallet Adapter. Fake Wallet is enough. |
 | Solana is the backbone | Connect, devnet airdrop, sign a watch receipt, anchor a Memo on the selected cluster. `.skr` and the Seeker Genesis Token badge come from the template when the wallet holds them. |
 | It only makes sense on a phone | Camera QR, clipboard contract, local notification, one-thumb brief. |
 | Not a reskinned template | Radar, score, scan, watches and the receipt are new. The template’s wallet stack is kept because that is the part judges must be able to run. |
@@ -36,25 +36,36 @@ Hatch is for that person. An airdrop hunter, a Seeker user, anyone who has copie
 - **Tail, Memes, Movers.** Listed Solana markets from CoinGecko: pump.fun, Solana meme coins, and the names that actually moved.
 - **Pools and Fresh.** Trending and new Solana pools when the proxy has a Demo or Analyst key. Locked, and labeled, on the free tier.
 - **Brief.** A 0–100 Hatch score, the factors that moved it, a one-day chart, and plain-language risks. Mint and freeze authority, holder concentration, pool age and liquidity appear with a key.
-- **Scan.** Camera QR, plus a clipboard chip when a Solana address is already copied.
+- **Scan.** Paste a contract or open the camera. The screen stays a yellow-on-black viewfinder until you ask for the camera, so an emulator never shows a blank black box. Wrapped SOL is there as an example.
 - **Watch.** Arm +25% or −20%. Hatch checks while the app is open and when you return, then raises an Android notification.
 - **USD / PKR.** Prices from CoinGecko. Rupees use the tether PKR rate, because a lot of hunters count that way. USD stays one tap away.
-- **Wallet.** Mobile Wallet Adapter connect, balance, devnet SOL airdrop, sign a message receipt (no SOL required), and anchor a Memo transaction when the wallet can pay the fee.
-- **Seeker.** A connected wallet’s primary `.skr` name and a “Seeker verified” badge when it holds the Genesis Token. Those reads use mainnet, as in the official template. An emulator cannot hold the token.
+- **Wallet.** A yellow-and-black Hatch card, not the template wallet screen. Mobile Wallet Adapter connect, balance, devnet airdrop, and signed receipts. A connected address shows a `.skr` name when a public mainnet lookup finds one, and a Seeker Genesis Token badge when the wallet holds that token. If neither is there, the card says so.
 
 Hatch is a reading, not a buy button. The brief says so.
 
+## For judges
+
+1. Install [hatch.apk v1.2.0](https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.2.0/hatch.apk). It already calls https://hatch-brief.vercel.app. No local proxy and no API key.
+2. Open **Pools**, then **Fresh**. Both should list tokens. Open one and read the score, including mint authority, freeze authority, and holders when CoinGecko has them.
+3. Open **Scan**, paste a mint or tap **Wrapped SOL**, then open **Wallet** and connect the Fake Wallet.
+
+v1.1.0 and v1.0.0 stay on the releases page.
+
 ## Screenshots
 
-Taken on an Android emulator with the Fake Wallet. Replace these if you re-record.
+Taken on an Android emulator against https://hatch-brief.vercel.app. No local proxy.
 
-![Radar, live CoinGecko prices](docs/screenshots/01-radar.png)
+![Radar](docs/screenshots/01-radar.png)
 
-![Brief with the Hatch score](docs/screenshots/02-brief.png)
+![Pools](docs/screenshots/02-pools.png)
 
-![Scan](docs/screenshots/03-scan.png)
+![Fresh](docs/screenshots/03-fresh.png)
 
-![Connected Fake Wallet and a signed watch receipt](docs/screenshots/06-connected.png)
+![Onchain brief: mint and freeze authority](docs/screenshots/04-brief-factors.png)
+
+![Scan](docs/screenshots/05-scan.png)
+
+![Wallet](docs/screenshots/06-wallet.png)
 
 A short silent capture of the same flow is in `docs/demo-emulator.mp4`. The narrated cut is a separate upload. The script is [DEMO-SCRIPT.md](DEMO-SCRIPT.md).
 
@@ -160,7 +171,7 @@ bash scripts/build-debug-apk.sh
 artifacts/hatch.apk
 ```
 
-`artifacts/hatch-debug.apk` is the debug variant. It is an Expo dev client: it opens a launcher and waits for `npx expo start`. Use it while coding. Judges should install [hatch.apk v1.1.0](https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.1.0/hatch.apk). v1.0.0 stays on the releases page.
+`artifacts/hatch-debug.apk` is the debug variant. It is an Expo dev client: it opens a launcher and waits for `npx expo start`. Use it while coding. Judges should install [hatch.apk v1.2.0](https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.2.0/hatch.apk). v1.1.0 and v1.0.0 stay on the releases page.
 
 Install:
 
@@ -170,7 +181,7 @@ npx solana-mobile@latest device install fakewallet
 adb shell monkey -p fun.hatch.app -c android.intent.category.LAUNCHER 1
 ```
 
-Download: https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.1.0/hatch.apk
+Download: https://github.com/waleedbutt085/hatch-longtail/releases/download/v1.2.0/hatch.apk
 
 The same file is in the repo at `artifacts/hatch.apk`.
 
